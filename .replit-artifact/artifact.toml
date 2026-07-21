@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "WebBox Studio"
+version = "1.0.0"
+id = "artifacts/webbox-studio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19319
+
+[services.development]
+run = "pnpm --filter @workspace/webbox-studio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/webbox-studio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/webbox-studio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19319"
+BASE_PATH = "/"
